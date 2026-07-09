@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Login Page</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            align-items: flex-start;
+            background-color: #ead6a3;
+            padding-top: 0;
+        }
+
+        /* --- Main Layout Wrapper --- */
+        .signup-wrapper {
+            display: flex;
+            max-width: 1100px;
+            margin: 0 150px;
+            width: 90%;
+            margin-top: -25px;
+            background: transparent;
+        }
+
+        .split-side {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .google-side {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .google-side h2 {
+            font-size: 2.5rem;
+            color: #880101;
+            margin-bottom: 10px;
+        }
+
+        .google-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            color: #333;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 25px;
+        }
+
+        .google-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .google-btn img {
+            width: 24px;
+        }
+
+        .form-side {
+            flex: 1.2;
+        }
+
+        .form-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .name-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .input-group {
+            flex: 1;
+        }
+
+        .imgcontainer {
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        img.avatar {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            border-radius: 50%;
+        }
+
+        input {
+            width: 100% !important;
+            padding: 12px 15px;
+            margin: 8px 0 15px 0;
+            border: 1px solid rgba(136, 1, 1, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(5px);
+            font-size: 1rem;
+            display: block;
+        }
+
+        input:focus {
+            outline: none;
+            background: white;
+            border-color: #880101;
+        }
+
+        #button {
+            width: 100% !important;
+            background-color: #880101;
+            color: white;
+            padding: 16px 50px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            text-transform: uppercase;
+        }
+
+        #button:hover {
+            opacity: 0.9;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #410102;
+        }
+
+        .form-footer a {
+            color: #880101;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .error {
+            color: #b00020;
+            background-color: rgba(176, 0, 32, 0.08);
+            border-left: 4px solid #b00020;
+            padding: 8px 10px;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            margin-top: -8px;
+            margin-bottom: 12px;
+            display: none;
+            /* 🔥 مهم */
+        }
+
+        input.error-input {
+            border: 1px solid #b00020 !important;
+            background-color: rgba(176, 0, 32, 0.05);
+        }
+
+        @media (max-width: 900px) {
+            .signup-wrapper {
+                flex-direction: column;
+                margin: 20px;
+            }
+
+            .google-side {
+                padding-bottom: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="signup-wrapper">
+        <div class="split-side google-side">
+            <h2>Join Our Library</h2>
+            <p>Sign up instantly</p>
+            <a href="/auth/google" class="google-btn">
+                <img src="/assets/img/download.png" alt="G">
+                Sign up with Google
+            </a>
+        </div>
+
+        <div class="split-side form-side">
+            <div class="imgcontainer">
+                <img src="/assets/img/avatar.jpg" alt="Avatar" class="avatar">
+            </div>
+
+            <form action="/signup" method="POST" onsubmit="return validateForm(event)">
+                <div class="form-container">
+                    <label><b>Email</b></label>
+                    <input type="text" placeholder="Enter Email" required id="email" name="email">
+                    <span id="EmailError" class="error"></span>
+
+                    <div class="name-row">
+                        <div class="input-group">
+                            <label><b>First Name</b></label>
+                            <input type="text" placeholder="First Name" name="fname" required id="fname">
+                        </div>
+                        <div class="input-group">
+                            <label><b>Last Name</b></label>
+                            <input type="text" placeholder="Last Name" name="lname" required id="lname">
+                        </div>
+                    </div>
+
+                    <label><b>Phone Number</b></label>
+                    <input type="text" placeholder="Phone Number" name="phone" required id="phone">
+
+                    <label><b>Password</b></label>
+                    <input type="password" placeholder="Enter Password" name="psw" required id="Password">
+                    <span id="passwordError" class="error"></span>
+
+                    <label><b>Confirm Password</b></label>
+                    <input type="password" placeholder="Confirm Password" required id="confirm">
+                    <span id="confirmError" class="error"></span>
+
+                    <button type="submit" id="button">Create Account</button>
+
+                    <div class="form-footer">
+                        <p>Already have an account? <a href="/login">Log In</a></p>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const emailInput = document.getElementById("email");
+        const emailError = document.getElementById("EmailError");
+
+        const passwordInput = document.getElementById("Password");
+        const confirmInput = document.getElementById("confirm");
+
+        const passwordError = document.getElementById("passwordError");
+        const confirmError = document.getElementById("confirmError");
+
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+        function showError(element, input, message) {
+            element.innerText = message;
+            element.style.display = "block";
+            input.classList.add("error-input");
+        }
+
+        function hideError(element, input) {
+            element.style.display = "none";
+            input.classList.remove("error-input");
+        }
+
+        function validatePassword() {
+            const password = passwordInput.value;
+            const confirmPassword = confirmInput.value;
+
+            hideError(passwordError, passwordInput);
+            hideError(confirmError, confirmInput);
+
+            let valid = true;
+
+            if (password.length < 8) {
+                showError(passwordError, passwordInput, "At least 8 characters");
+                valid = false;
+            } else if (!/[A-Z]/.test(password)) {
+                showError(passwordError, passwordInput, "Add uppercase letter");
+                valid = false;
+            } else if (!/[a-z]/.test(password)) {
+                showError(passwordError, passwordInput, "Add lowercase letter");
+                valid = false;
+            } else if (!/[0-9]/.test(password)) {
+                showError(passwordError, passwordInput, "Add a number");
+                valid = false;
+            } else if (!/[!@#$%^&*]/.test(password)) {
+                showError(passwordError, passwordInput, "Add special character");
+                valid = false;
+            }
+
+            if (confirmPassword !== password) {
+                showError(confirmError, confirmInput, "Passwords do not match");
+                valid = false;
+            }
+
+            return valid;
+        }
+
+        function validateForm(event) {
+            let valid = true;
+
+            hideError(emailError, emailInput);
+            if (!emailPattern.test(emailInput.value.trim())) {
+                showError(emailError, emailInput, "Invalid email format");
+                valid = false;
+            }
+
+            if (!validatePassword()) {
+                valid = false;
+            }
+
+            if (!valid) {
+                event.preventDefault();
+            }
+
+            return valid;
+        }
+    </script>
+</body>
+
+</html>

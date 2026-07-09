@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles/bookCategories.css" />
+    <title>
+        <%= category %> Books
+    </title>
+</head>
+
+<body>
+    <button class="back-btn" onclick="window.history.back()">← Back</button>
+    <h1>
+        <%= category %> Books
+    </h1>
+
+    <div class="categories">
+        <% if (category==="Thriller" ) { %>
+            <div class="categ">
+                <a href="thriller.html">
+                    <h3>Thriller</h3>
+                    <img id="thriller" src="/assets/img/book (2).png" alt="Thriller books" />
+                    <p>
+                        Thriller Books are fast-paced stories designed to create suspense, excitement, and tension.
+                        They often involve high stakes, unexpected twists, and characters facing danger or solving
+                        intense mysteries.
+                    </p>
+                </a>
+            </div>
+            <% } else if (category==="History" ) { %>
+                <div class="categ">
+                    <a href="history.html">
+                        <h3>History</h3>
+                        <img id="history" src="/assets/img/history.png" alt="History books" />
+                        <p>
+                            History Books explore past events, people, and cultures. They help readers understand how
+                            societies have developed over time.
+                        </p>
+                    </a>
+                </div>
+                <% } else if (category==="Philosophy" ) { %>
+                    <div class="categ">
+                        <a href="philosophy.html">
+                            <h3>Philosophy</h3>
+                            <img id="philo" src="assets/img/thought.png" alt="Philosophy books" />
+                            <p>
+                                Philosophy Books explore ideas about existence, knowledge, morality, and the meaning of
+                                life.
+                            </p>
+                        </a>
+                    </div>
+                    <% } else if (category==="Mystery" ) { %>
+                        <div class="categ">
+                            <a href="mystery.html">
+                                <h3>Mystery</h3>
+                                <img id="mystery" src="assets/img/mystery book.png" alt="Mystery books" />
+                                <p>
+                                    Mystery Books center on solving a puzzle, crime, or unexplained event. They keep
+                                    readers engaged with clues and suspense.
+                                </p>
+                            </a>
+                        </div>
+                        <% } else if (category==="Horror" ) { %>
+                            <div class="categ">
+                                <a href="horror.html">
+                                    <h3>Horror</h3>
+                                    <img id="horror" src="assets/img/book.png" alt="Horror books" />
+                                    <p>
+                                        Horror Books are designed to scare, unsettle, or thrill readers through dark
+                                        themes or supernatural elements.
+                                    </p>
+                                </a>
+                            </div>
+                            <% } else if (category==="Science Fiction" ) { %>
+                                <div class="categ">
+                                    <a href="ScienceFiction.html">
+                                        <h3>Science Fiction</h3>
+                                        <img id="science" src="assets/img/science-fiction.png"
+                                            alt="Science Fiction books" />
+                                        <p>
+                                            Science Fiction Books imagine futuristic worlds, advanced technology, space
+                                            exploration, or alternative realities.
+                                        </p>
+                                    </a>
+                                </div>
+                                <% } else if (category==="Learning" ) { %>
+                                    <div class="categ">
+                                        <a href="learning.html">
+                                            <h3>Learning</h3>
+                                            <img id="learning" src="assets/img/personalized-learning.png"
+                                                alt="Learning books" />
+                                            <p>
+                                                Learning Books are educational resources that teach new skills,
+                                                knowledge, or concepts.
+                                            </p>
+                                        </a>
+                                    </div>
+                                    <% } else if (category==="Romance" ) { %>
+                                        <div class="categ">
+                                            <a href="romance.html">
+                                                <h3>Romance</h3>
+                                                <img id="romance" src="assets/img/romance-novel.png"
+                                                    alt="Romance books" />
+                                                <p>
+                                                    Romance Books focus on love, relationships, and emotional
+                                                    connections between characters.
+                                                </p>
+                                            </a>
+                                        </div>
+                                        <% } else { %>
+                                            <div class="categ">
+                                                <p>No books found in this category.</p>
+                                            </div>
+                                            <% } %>
+    </div>
+
+
+    <div class="search-box">
+        <span id="icon">🔍</span>
+        <input id="searchInput" type="text" placeholder="Search by Title...." />
+    </div>
+
+
+    <br />
+    <div class="bookCard" id="booksContainer">
+        <% books.forEach(book=> { %>
+            <div class="there">
+                <img src="<%= book.cover %>" alt="<%= book.title %>" />
+                <h4>
+                    <%= book.title %>
+                </h4>
+                <h5>
+                    <%= book.author %>
+                </h5>
+                <h6>
+                    <%= book.price %>
+                </h6>
+                <div class="book-btn">
+                    <a href="/book/<%= book.id %>" class="details-btn">Details</a>
+                    <form action="/cart/<%= book.id %>" method="POST">
+                        <button type="submit" class="addtocart">Add to Cart</button>
+                    </form>
+                </div>
+                <form class="wishlist-form" data-book-id="<%= book.id %>">
+                    <button type="button" class="wishlist-btn <%= book.inWishlist ? 'active' : '' %>"
+                        data-id="<%= book.id %>" title="Wishlist">
+                        <svg viewBox="0 0 24 24" class="bookmark-icon">
+                            <path d="M6 4c-1.1 0-2 .9-2 2v16l8-5.33L20 22V6c0-1.1-.9-2-2-2H6z" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+            <% }) %>
+    </div>
+
+    <script>
+        function attachWishlistListeners() {
+            document.querySelectorAll('.wishlist-btn').forEach(btn => {
+
+                const newBtn = btn.cloneNode(true);
+                btn.parentNode.replaceChild(newBtn, btn);
+
+                newBtn.addEventListener('click', async (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    const bookId = newBtn.dataset.id;
+                    const isActive = newBtn.classList.contains('active');
+
+
+                    const url = isActive ? `/wishlist/remove/${bookId}` : `/wishlist/add/${bookId}`;
+
+
+                    newBtn.classList.toggle('active');
+
+                    try {
+                        const res = await fetch(url, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            credentials: 'same-origin'
+                        });
+
+                        const data = await res.json();
+
+                        if (!data.success) {
+                            newBtn.classList.toggle('active');
+                            alert(data.message || 'Failed to update wishlist.');
+                        }
+                    } catch (err) {
+                        newBtn.classList.toggle('active');
+                        console.error('Error:', err);
+                        alert('Request failed. Please try again.');
+                    }
+                });
+            });
+        }
+
+        // Search functionality
+        const searchInput = document.getElementById("searchInput");
+        const booksContainer = document.getElementById("booksContainer");
+        const category = "<%= category %>";
+
+        searchInput.addEventListener("input", async () => {
+            const title = searchInput.value;
+            const res = await fetch(`/searchBooks?category=${category}&title=${title}`);
+            const books = await res.json();
+
+            booksContainer.innerHTML = "";
+
+            books.forEach(book => {
+                const activeClass = book.inWishlist ? 'active' : '';
+                booksContainer.innerHTML += `
+          <div class="there">
+            <img src="${book.cover}" alt="${book.title}" />
+            <h4>${book.title}</h4>
+            <h5>${book.author}</h5>
+            <h6>${book.price}</h6>
+            <div class="book-btn">
+              <a href="/book/${book.id}" class="details-btn">Details</a>
+              <form action="/cart/${book.id}" method="POST">
+                <button type="submit" class="addtocart">Add to Cart</button>
+              </form>
+            </div>
+            <form class="wishlist-form" data-book-id="${book.id}">
+              <button type="button" class="wishlist-btn ${activeClass}" data-id="${book.id}" title="Wishlist">
+                <svg viewBox="0 0 24 24" class="bookmark-icon">
+                  <path d="M6 4c-1.1 0-2 .9-2 2v16l8-5.33L20 22V6c0-1.1-.9-2-2-2H6z"/>
+                </svg>
+              </button>
+            </form>
+          </div>
+        `;
+            });
+
+
+            attachWishlistListeners();
+        });
+
+
+        attachWishlistListeners();
+    </script>
+</body>
+
+</html>

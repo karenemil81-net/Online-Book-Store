@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles/bookCategories.css" />
+  </head>
+  <body>
+      <button class="back-btn" onclick="window.location.href='/'">← Back</button>
+
+      <div class="search-box">
+        <span id="icon">🔍</span>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search by Title...."
+        />
+      </div>
+
+
+      <br />
+      <div class="bookCard" id="booksContainer">
+        <% books.forEach(book => { %>
+          <div class="there book-btn">
+            <img src="<%= book.cover %>" alt="<%= book.title %>" />
+            <h4><%= book.title %></h4>
+            <h5><%= book.author %></h5>
+            <h6><%= book.price %></h6>
+            <a href="/book/<%= book.id %>" class="details-btn">Details</a>
+            <form action="/cart/<%= book.id %>" method="POST">
+              <button type="submit" class="addtocart">Add to Cart</button>
+            </form>
+          </div>
+        <% }) %>
+      </div>
+  </body>
+<script>
+const searchInput = document.getElementById("searchInput");
+const booksContainer = document.getElementById("booksContainer");
+
+searchInput.addEventListener("input", async () => {
+  const title = searchInput.value;
+
+  const res = await fetch(`/searchBooks?title=${title}`);
+  const books = await res.json();
+
+  booksContainer.innerHTML = "";
+
+  books.forEach(book => {
+    booksContainer.innerHTML += `
+      <div class="there book-btn">
+        <img src="${book.cover}" alt="${book.title}" />
+        <h4>${book.title}</h4>
+        <h5>${book.author}</h5>
+        <h6>${book.price}</h6>
+        <a href="/book/${book.id}" class="details-btn">Details</a>
+        <form action="/cart/${book.id}" method="POST">
+          <button type="submit" class="addtocart">Add to cart</button>
+        </form>
+      </div>
+    `;
+  });
+});
+</script>
+</html>

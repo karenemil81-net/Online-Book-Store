@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Login | Book Store</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ead6a3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .login-wrapper {
+            display: flex;
+            width: 90%;
+            max-width: 1000px;
+            /* CENTERED: */
+            margin: 0 auto;
+            background: transparent;
+            align-items: center;
+        }
+
+        .split-side {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .google-side {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-right: 1px solid rgba(136, 1, 1, 0.1);
+        }
+
+        .google-side h2 {
+            font-size: 2.2rem;
+            color: #880101;
+            margin-bottom: 10px;
+        }
+
+        .google-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            color: #333;
+            padding: 14px 25px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .google-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .google-btn img {
+            width: 22px;
+        }
+
+        .form-side {
+            flex: 1.2;
+        }
+
+        .imgcontainer {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        img.avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto;
+        }
+
+        label {
+            color: #410102;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(136, 1, 1, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            background: white;
+            border-color: #880101;
+            box-shadow: 0 0 0 3px rgba(136, 1, 1, 0.1);
+        }
+
+        #button {
+            background-color: #880101;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        #button:hover {
+            background-color: #a30202;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.95rem;
+            color: #410102;
+        }
+
+        .form-footer a {
+            color: #880101;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            body {
+                align-items: flex-start;
+                padding-top: 40px;
+                overflow-y: auto;
+            }
+
+            .login-wrapper {
+                flex-direction: column;
+                width: 90%;
+            }
+
+            .google-side {
+                border-right: none;
+                border-bottom: 1px solid rgba(136, 1, 1, 0.1);
+                padding-bottom: 40px;
+            }
+        }
+
+        .error-message {
+            background-color: #ffcccc;
+            color: #a10202;
+            border: 1px solid #a10202;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            animation: shake 0.2s ease-in-out 0s 2;
+        }
+
+
+        @keyframes shake {
+            0% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            50% {
+                transform: translateX(5px);
+            }
+
+            75% {
+                transform: translateX(-5px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-wrapper">
+        <div class="split-side google-side">
+            <h2>Welcome Back</h2>
+            <p>Log in to your account</p>
+            <a href="/auth/google" class="google-btn">
+                <img src="/assets/img/download.png" alt="G">
+                Continue with Google
+            </a>
+        </div>
+
+        <div class="split-side form-side">
+            <div class="imgcontainer">
+                <img src="/assets/img/avatar.jpg" alt="Avatar" class="avatar" />
+            </div>
+
+            <form action="/login" method="POST">
+                <% if (typeof errorMessage !=='undefined' && errorMessage) { %>
+                    <div class="error-message">
+                        <%= errorMessage %>
+                    </div>
+                    <% } %>
+                        <div class="form-container">
+                            <label for="login-username">Email</label>
+                            <input type="email" name="email" placeholder="email@example.com" id="login-username"
+                                required />
+
+                            <label for="login-password">Password</label>
+                            <input type="password" name="password" placeholder="••••••••" id="login-password"
+                                required />
+
+                            <button type="submit" id="button">Login</button>
+
+                            <div class="form-footer">
+                                Don't have an account? <a href="/signup">Sign Up</a>
+                            </div>
+                        </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

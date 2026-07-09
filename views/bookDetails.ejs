@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= book.title %> - Details
+    </title>
+    <link rel="stylesheet" href="/styles/bookDetails.css">
+</head>
+
+<body>
+    <h1 class="pageTitle">Book Details</h1>
+    <br>
+    <button class="back-btn" onclick="window.history.back()">← Back</button>
+
+    <div class="container">
+        <div class="bookCover">
+            <img id="cover" src="/<%= book.cover %>" alt="<%= book.title %>" />
+        </div>
+
+        <div class="details">
+            <h1 class="bookTitle" id="title">
+                <%= book.title %>
+            </h1>
+            <p class="bookAuthor" id="author">
+                <%= book.author %>
+            </p>
+            <h3 id="price">
+                <%= book.price %>
+            </h3>
+            <form action="/cart/<%= book.id %>" method="POST">
+                <button type="submit" class="addtocart">Add to Cart</button>
+            </form>
+            <hr>
+            <b>Genre:</b> <span id="category">
+                <%= book.category %>
+            </span> <br>
+            <b>Language:</b> <span id="language">
+                <%= book.language %>
+            </span> <br>
+            <b>Publication year:</b> <span id="year">
+                <%= book.year %>
+            </span> <br>
+            <b>Description:</b>
+            <p class="bookDescription" id="description">
+                <%= book.description %>
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

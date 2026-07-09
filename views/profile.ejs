@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile</title>
+  <style>
+      body {
+  background-color: #ead6a3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: sans-serif;
+  margin: 0;
+}
+
+.profile-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  background-color: rgba(255, 248, 220, 0.2);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  max-width: 900px;
+  width: 90%;
+}
+
+.profile-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-avatar img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  margin-bottom: 15px;
+}
+
+.profile-avatar input[type="file"] {
+  display: none;
+}
+
+.change-avatar-btn {
+  background-color: #880101;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.change-avatar-btn:hover {
+  background-color: #a30303;
+}
+
+/* RIGHT FORM */
+.profile-form {
+  flex: 1;
+  background-color: transparent;
+  padding: 0;
+}
+
+.profile-form h2 {
+  color: #410102;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.profile-form label {
+  display: block;
+  margin: 15px 0 5px;
+  font-weight: 500;
+  color: brown;
+}
+
+.profile-form input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.profile-form button {
+  background-color: #880101;
+  color: white;
+  padding: 14px 40px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  display: block;
+  margin: 20px auto 0;
+  transition: all 0.2s ease;
+}
+
+.profile-form button:hover {
+  background-color: #a30303;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .profile-container {
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .profile-avatar {
+    margin-bottom: 20px;
+  }
+}
+
+.success-message {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  background-color: #d4edda;
+  color: #155724;
+
+  padding: 15px 30px;
+  border-radius: 10px;
+  font-weight: bold;
+
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  z-index: 9999;
+
+  animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -20px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+.back-btn {
+    position: absolute;
+    top: 25px;
+    left: 20px;
+    color: #8b4513;
+    border: none;
+    background: none;
+    font-size: 18px;
+    cursor: pointer;
+    text-decoration: none;
+}
+  </style>
+</head>
+<body>
+    <button class="back-btn" onclick="window.location.href='/'">← Back</button>
+    <% if (successMessage) { %>
+    <p class="success-message"><%= successMessage %></p>
+    <% } %>
+    <div class="profile-container">
+    <div class="profile-avatar">
+      <img src="/assets/img/avatar.jpg" alt="User Avatar" id="avatarPreview">
+    </div>
+
+    <div class="profile-form">
+      <h2>My Profile</h2>
+      <form action="/profile/update" method="POST">
+        <label for="first_name">First Name</label>
+        <input type="text" id="first_name" name="first_name" value="<%= user.first_name %>" required>
+
+        <label for="last_name">Last Name</label>
+        <input type="text" id="last_name" name="last_name" value="<%= user.last_name %>" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="<%= user.email %>" required>
+
+        <label for="phone_number">Phone Number</label>
+        <input type="tel" id="phone_number" name="phone" value="<%= user.phone_number || '' %>" required>
+
+        <label for="password">New Password</label>
+        <input type="password" id="password" name="password" placeholder="•••••••">
+
+        <button type="submit">Update Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const avatarInput = document.getElementById('avatarInput');
+    const avatarPreview = document.getElementById('avatarPreview');
+
+    avatarInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        avatarPreview.src = URL.createObjectURL(file);
+      }
+    });
+  </script>
+</body>
+</html>

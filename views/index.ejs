@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Store</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/styles/styles.css">
+</head>
+
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        <a href="/">📚 BookStore</a>
+    </div>
+
+    <ul class="nav-links">
+
+        <li><a href="/">Home</a></li>
+        <li class="category-dropdown">
+
+    <a href="#">
+        Categories ▾
+    </a>
+
+
+    <ul class="dropdown-menu">
+
+        <li>
+            <a href="/bookCategories?category=Romance">
+                Romance
+            </a>
+        </li>
+
+        <li>
+            <a href="/bookCategories?category=Thriller">
+                Thriller
+            </a>
+        </li>
+
+
+        <li>
+            <a href="/bookCategories?category=Mystery">
+                Mystery
+            </a>
+        </li>
+
+
+        <li>
+            <a href="/bookCategories?category=History">
+                History
+            </a>
+        </li>
+
+
+        <li>
+            <a href="/bookCategories?category=Science Fiction">
+                Science Fiction
+            </a>
+        </li>
+
+
+        <li>
+            <a href="/bookCategories?category=Learning">
+                Learning
+            </a>
+        </li>
+
+
+        <li>
+            <a href="/bookCategories?category=Philosophy">
+                Philosophy
+            </a>
+        </li>
+
+
+        <li>
+            <a href="/bookCategories?category=Horror">
+                Horror
+            </a>
+        </li>
+
+    </ul>
+
+</li>
+
+        <li><a href="/bestSeller">Best Sellers</a></li>
+
+        <li><a href="/about">About</a></li>
+
+        <li><a href="/contact">Contact</a></li>
+
+    </ul>
+
+    <div class="nav-buttons">
+        <a href="/cart" class="cart-btn">
+
+    🛒
+
+    <% if(cartCount > 0){ %>
+        <span class="cart-count">
+            <%= cartCount %>
+        </span>
+    <% } %>
+
+</a>
+
+        <% if(isSign === false){ %>
+
+            <a href="/login" class="login-btn">Login</a>
+
+            <a href="/signup" class="signup-btn">Sign Up</a>
+
+        <% } else { %>
+
+            <div class="user-menu">
+
+                <button class="user-btn">
+                    <%= user.first_name.charAt(0).toUpperCase() %>
+                </button>
+
+                <div class="dropdown">
+
+                    <a href="/profile">Profile</a>
+
+                    <a href="/wishlist">Wishlist</a>
+
+                    <a href="/logout">Logout</a>
+
+                </div>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+</nav>
+
+<!-- ===================== HERO ===================== -->
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <h1>
+            Welcome to Book Store
+        </h1>
+
+        <p>
+
+            Discover thousands of books from every genre.
+
+            Read your favorite authors and explore new worlds.
+
+        </p>
+
+        <a href="/bookCategories?category=Romance" class="main-btn">
+
+            Browse Books
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+</section>
+
+
+<!-- ===================== POPULAR CATEGORIES ===================== -->
+
+<section class="categories">
+
+    <h2>Explore Categories</h2>
+
+    <div class="category-grid">
+
+        <a href="/bookCategories?category=Romance" class="category-card">
+            <div class="icon">❤️</div>
+            <h3>Romance</h3>
+            <p>Beautiful love stories</p>
+        </a>
+
+
+        <a href="/bookCategories?category=Mystery" class="category-card">
+            <div class="icon">🔍</div>
+            <h3>Mystery</h3>
+            <p>Discover hidden secrets</p>
+        </a>
+
+
+        <a href="/bookCategories?category=Science Fiction" class="category-card">
+            <div class="icon">🚀</div>
+            <h3>Science Fiction</h3>
+            <p>Explore new worlds</p>
+        </a>
+
+
+        <a href="/bookCategories?category=History" class="category-card">
+            <div class="icon">📜</div>
+            <h3>History</h3>
+            <p>Learn from the past</p>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ===================== NEW RELEASES ===================== -->
+
+<section class="books">
+
+    <h2>New Releases</h2>
+
+    <div class="book-grid">
+
+        <% if(newReleases && newReleases.length > 0){ %>
+
+            <% newReleases.forEach(book=>{ %>
+
+                <div class="book-card">
+
+                    <img
+                        src="<%= book.cover || '/assets/img/default-book.png' %>"
+                        alt="<%= book.title %>"
+                    >
+
+                    <h3><%= book.title %></h3>
+
+                    <p><%= book.author %></p>
+
+                    <h4>$<%= book.price %></h4>
+
+                    <a
+                        href="/book/<%= book.id %>"
+                        class="details-btn"
+                    >
+                        View Details
+                    </a>
+
+                </div>
+
+            <% }) %>
+
+        <% } else { %>
+
+            <p>No books available.</p>
+
+        <% } %>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+<!-- ===================== WHY CHOOSE US ===================== -->
+
+<section class="features">
+
+    <h2>Why Choose BookStore?</h2>
+
+
+    <div class="feature-grid">
+
+
+        <div class="feature-card">
+
+            <h3>Large Collection</h3>
+
+            <p>
+                Thousands of books from different genres and authors.
+            </p>
+
+        </div>
+
+
+
+        <div class="feature-card">
+
+            <h3>Easy Shopping</h3>
+
+            <p>
+                Find, save, and purchase your favorite books easily.
+            </p>
+
+        </div>
+
+
+
+        <div class="feature-card">
+
+            <h3>Best Authors</h3>
+
+            <p>
+                Discover books from famous writers around the world.
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+
+
+<!-- ===================== FOOTER ===================== -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <h3>
+                BookStore
+            </h3>
+
+            <p>
+                Your gateway to amazing stories.
+            </p>
+        </div>
+
+
+        <div class="footer-links">
+
+            <a href="/about">
+                About
+            </a>
+
+            <a href="/contact">
+                Contact
+            </a>
+
+            <a href="/bestSeller">
+                Best Sellers
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+    <p class="copyright">
+
+        © 2025 BookStore. All rights reserved.
+
+    </p>
+
+
+</footer>
+
+
+
+<script>
+
+
+// Mobile menu (simple version)
+
+const navLinks = document.querySelector(".nav-links");
+
+
+const menuButton = document.createElement("button");
+
+menuButton.innerHTML = "☰";
+
+menuButton.className = "mobile-menu";
+
+
+document.querySelector(".navbar")
+.appendChild(menuButton);
+
+
+
+menuButton.addEventListener("click",()=>{
+
+    navLinks.classList.toggle("show");
+
+});
+
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,967 @@
+/* ===================== RESET ===================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:#ead6a3;
+
+    color:#410102;
+
+}
+
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+
+img{
+
+    max-width:100%;
+
+    display:block;
+
+}
+
+
+/* ===================== VARIABLES ===================== */
+
+
+:root{
+
+    --red:#880101;
+
+    --dark-red:#410102;
+
+    --brown:#5e2c0c;
+
+    --cream:#ead6a3;
+
+    --white:#ffffff;
+
+}
+
+
+
+/* ===================== NAVBAR ===================== */
+
+
+.navbar{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px 40px;
+
+    background:#ead6a3;
+
+    border-bottom:2px solid var(--red);
+
+}
+
+
+
+.logo a{
+
+    font-size:28px;
+
+    font-weight:700;
+
+    color:var(--red);
+
+}
+
+
+
+.nav-links{
+
+    display:flex;
+
+    gap:20px;
+
+    list-style:none;
+
+}
+
+
+
+.nav-links a{
+
+    font-size:15px;
+
+    font-weight:500;
+
+    color:var(--brown);
+
+}
+
+
+
+.nav-links a:hover{
+
+    color:var(--red);
+
+}
+
+
+
+.nav-buttons{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+
+.cart-btn{
+
+    position:relative;
+
+    background:transparent;
+
+    padding:5px;
+
+    font-size:28px;
+
+    border:none;
+
+}
+
+
+.cart-count{
+
+    position:absolute;
+
+    top:-8px;
+
+    right:-8px;
+
+    background:var(--red);
+
+    color:white;
+
+    width:20px;
+
+    height:20px;
+
+    border-radius:50%;
+
+    text-align:center;
+
+    font-size:12px;
+
+}
+
+
+
+.login-btn{
+
+    padding:10px 20px;
+
+    border:1px solid var(--red);
+
+    border-radius:8px;
+
+}
+
+
+
+.signup-btn,
+
+.main-btn{
+
+    background:var(--red);
+
+    color:white;
+
+    padding:10px 22px;
+
+    border-radius:8px;
+
+}
+
+
+
+.signup-btn:hover,
+
+.main-btn:hover{
+
+    background:#a30303;
+
+}
+
+
+
+/* ===================== USER MENU ===================== */
+
+
+.user-menu{
+
+    position:relative;
+
+}
+
+
+
+.user-btn{
+
+    width:45px;
+
+    height:45px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:var(--red);
+
+    color:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+}
+
+
+
+.dropdown{
+
+    display:none;
+
+    position:absolute;
+
+    right:0;
+
+    top:50px;
+
+    background:white;
+
+    width:160px;
+
+    padding:10px;
+
+    border-radius:10px;
+
+}
+
+
+
+.dropdown a{
+
+    display:block;
+
+    padding:10px;
+
+}
+
+
+
+.user-menu:hover .dropdown{
+
+    display:block;
+
+}
+
+
+
+/* ===================== HERO ===================== */
+
+
+.hero{
+
+    min-height:450px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:50px 20px;
+
+}
+
+
+
+.hero-text{
+
+    max-width:700px;
+
+}
+
+
+
+.hero h1{
+
+    font-size:55px;
+
+    color:var(--red);
+
+    margin-bottom:20px;
+
+}
+
+
+
+.hero p{
+
+    font-size:18px;
+
+    color:var(--brown);
+
+    line-height:1.7;
+
+    margin-bottom:30px;
+
+}
+
+
+
+/* ===================== CATEGORY SECTION ===================== */
+
+
+.categories{
+
+    padding:60px 40px;
+
+}
+
+
+
+.categories h2,
+
+.books h2{
+
+    text-align:center;
+
+    color:var(--red);
+
+    font-size:35px;
+
+    margin-bottom:40px;
+
+}
+
+
+
+.category-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:25px;
+
+}
+
+
+
+.category-card{
+
+    background:white;
+
+    padding:30px;
+
+    text-align:center;
+
+    border-radius:12px;
+
+    border:1px solid #ddd;
+
+}
+
+
+
+.category-card:hover{
+
+    border-color:var(--red);
+
+}
+
+
+
+.category-card .icon{
+
+    font-size:45px;
+
+    margin-bottom:15px;
+
+}
+
+
+
+.category-card h3{
+
+    color:var(--dark-red);
+
+}
+
+/* ===================== BOOKS SECTION ===================== */
+
+
+.books{
+
+    padding:60px 40px;
+
+    background:#fdf8ec;
+
+}
+
+
+
+.book-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:30px;
+
+}
+
+
+
+.book-card{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:12px;
+
+    text-align:center;
+
+    border:1px solid #ddd;
+
+}
+
+
+
+.book-card:hover{
+
+    border-color:var(--red);
+
+}
+
+
+
+.book-card img{
+
+    width:100%;
+
+    height:280px;
+
+    object-fit:cover;
+
+    border-radius:8px;
+
+    margin-bottom:15px;
+
+}
+
+
+
+.book-card h3{
+
+    font-size:18px;
+
+    color:var(--dark-red);
+
+    margin-bottom:8px;
+
+}
+
+
+
+.book-card p{
+
+    color:#666;
+
+    margin-bottom:10px;
+
+}
+
+
+
+.book-card h4{
+
+    color:var(--red);
+
+    margin-bottom:15px;
+
+}
+
+
+
+.details-btn{
+
+    display:inline-block;
+
+    background:var(--red);
+
+    color:white;
+
+    padding:8px 18px;
+
+    border-radius:8px;
+
+}
+
+
+
+.details-btn:hover {
+
+    background: #a30303;
+
+}
+
+/* ===================== FOOTER ===================== */
+
+
+footer{
+
+    background:var(--dark-red);
+
+    color:white;
+
+    padding:40px;
+
+}
+
+
+
+.footer-content{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:30px;
+
+}
+
+
+
+.footer-content h3{
+
+    font-size:25px;
+
+}
+
+
+
+.footer-content p{
+
+    margin-top:10px;
+
+    color:#ead6a3;
+
+}
+
+
+
+.footer-links{
+
+    display:flex;
+
+    gap:25px;
+
+}
+
+
+
+.footer-links a{
+
+    color:#ead6a3;
+
+}
+
+
+
+.footer-links a:hover{
+
+    color:white;
+
+}
+
+
+
+.copyright{
+
+    text-align:center;
+
+    margin-top:30px;
+
+    color:#ead6a3;
+
+}
+
+
+
+/* ===================== MOBILE ===================== */
+
+
+.mobile-menu{
+
+    display:none;
+
+    background:none;
+
+    border:none;
+
+    font-size:28px;
+
+    cursor:pointer;
+
+}
+
+
+
+@media(max-width:1000px){
+
+
+    .navbar{
+
+        flex-wrap:wrap;
+
+    }
+
+
+    .nav-links{
+
+        display:none;
+
+        width:100%;
+
+        flex-direction:column;
+
+        text-align:center;
+
+        padding-top:20px;
+
+    }
+
+
+    .nav-links.show{
+
+        display:flex;
+
+    }
+
+
+    .mobile-menu{
+
+        display:block;
+
+    }
+
+
+    .hero h1{
+
+        font-size:40px;
+
+    }
+
+
+    .nav-buttons{
+
+        gap:8px;
+
+    }
+
+
+}
+
+
+
+@media(max-width:600px){
+
+
+    .navbar{
+
+        padding:20px;
+
+    }
+
+
+    .hero h1{
+
+        font-size:32px;
+
+    }
+
+
+    .categories,
+
+    .books,
+
+    .stats{
+
+        padding:40px 20px;
+
+    }
+
+
+    .footer-content{
+
+        flex-direction:column;
+
+        text-align:center;
+
+    }
+
+
+    .footer-links{
+
+        flex-direction:column;
+
+    }
+
+
+}
+
+/* ===================== CATEGORY DROPDOWN ===================== */
+
+
+.category-dropdown{
+
+    position:relative;
+
+}
+
+
+
+.dropdown-menu{
+
+    display:none;
+
+    position:absolute;
+
+    top:35px;
+
+    left:0;
+
+    background:white;
+
+    width:200px;
+
+    padding:10px;
+
+    border-radius:10px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+
+    list-style:none;
+
+}
+
+
+
+.dropdown-menu li{
+
+    padding:8px;
+
+}
+
+
+
+.dropdown-menu a{
+
+    display:block;
+
+    color:#5e2c0c;
+
+}
+
+
+
+.dropdown-menu a:hover{
+
+    color:#880101;
+
+    background:#ead6a3;
+
+    border-radius:5px;
+
+}
+
+
+
+.category-dropdown:hover .dropdown-menu{
+
+    display:block;
+
+}
+
+/* ===================== FEATURES ===================== */
+
+
+.features{
+
+    padding:70px 40px;
+
+    text-align:center;
+
+}
+
+
+
+.feature-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+
+    margin-top:40px;
+
+}
+
+
+
+.feature-card{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    border:1px solid #ddd;
+
+    transition:0.3s;
+
+}
+
+
+
+.feature-card:hover{
+
+    transform:translateY(-8px);
+
+    border-color:#880101;
+
+}
+
+
+
+.feature-card h3{
+
+    color:#880101;
+
+    margin-bottom:15px;
+
+}
+
+
+
+.feature-card p{
+
+    color:#5e2c0c;
+
+    line-height:1.6;
+
+}
+
+
+
+
+
+/* ===================== IMPROVED HERO ===================== */
+
+
+.hero{
+
+    min-height:500px;
+
+    background:
+
+    linear-gradient(
+    rgba(234,214,163,0.8),
+    rgba(234,214,163,0.8)
+    ),
+
+    url('/assets/img/books-bg.jpg');
+
+
+    background-size:cover;
+
+    background-position:center;
+
+}
+
+
+
+
+
+.hero h1{
+
+    font-size:65px;
+
+}
+
+
+
+
+
+.hero .main-btn{
+
+    display:inline-block;
+
+    margin-top:20px;
+
+}
+
+
+
+
+/* ===================== CATEGORY CARDS ===================== */
+
+
+.category-card{
+
+    transition:0.3s;
+
+}
+
+
+.category-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+
+}

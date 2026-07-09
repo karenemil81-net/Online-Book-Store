@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | The Book Store</title>
+    <style>
+        :root {
+            --primary-red: #880101;
+            --accent-gold: #b8860b;
+            --bg-warm: #ead6a3;
+            --text-dark: #2d2d2d;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-warm);
+            color: var(--text-dark);
+        }
+
+        header {
+            height: 30vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+                url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        /* Left Side: Contact Info */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .contact-card {
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            border: 1px solid rgba(136, 1, 1, 0.2);
+            background-color: var(--white);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(136, 1, 1, 0.15);
+            border-color: var(--primary-red);
+        }
+
+        .icon-large {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        h3 {
+            color: var(--primary-red);
+            font-size: 18px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        p {
+            font-size: 15px;
+            margin: 0;
+            color: #555;
+        }
+
+        .contact-link {
+            color: inherit;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .contact-link:hover {
+            color: var(--primary-red);
+            text-decoration: underline;
+        }
+
+
+        .contact-form-wrapper {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--primary-red);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--primary-red);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            box-shadow: 0 0 5px rgba(136, 1, 1, 0.2);
+        }
+
+        button.submit-btn {
+            background-color: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        button.submit-btn:hover {
+            background-color: #600000;
+        }
+
+
+        .map-section {
+            width: 100%;
+            height: 350px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(136, 1, 1, 0.2);
+            font-weight: bold;
+            color: var(--primary-red);
+            margin-top: 40px;
+        }
+
+        .alert {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 15px;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .alert.success {
+            background-color: #e6f4ea;
+            color: #2e7d32;
+            border-left: 5px solid #2e7d32;
+        }
+
+        .alert .icon {
+            font-size: 18px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                height: 40vh;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Contact Us</h1>
+    </header>
+
+    <main>
+        <% if (query && query.success) { %>
+            <div class="alert success">
+                <span class="icon">✅</span>
+                Message sent successfully!
+            </div>
+            <% } %>
+                <div class="contact-container">
+
+                    <div class="contact-info">
+                        <h2 style="color: var(--primary-red); margin-top:0;">Get in Touch</h2>
+                        <p>We'd love to hear from you. Whether you have a question about our inventory, want to host an
+                            event, or just want to say hello.</p>
+
+                        <div class="contact-grid">
+                            <div class="contact-card">
+                                <span class="icon-large">📍</span>
+                                <h3>Find Us</h3>
+                                <p>Your Address</p>
+                            </div>
+
+                            <div class="contact-card">
+                                <span class="icon-large">📞</span>
+                                <h3>Call Us</h3>
+                                <p><a href="#" class="contact-link">Your Phone</a></p>
+                            </div>
+
+                            <div class="contact-card">
+                                <span class="icon-large">📧</span>
+                                <h3>Write Us</h3>
+                                <p><a href="#" class="contact-link">Your Email</a></p>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="contact-form-wrapper">
+                        <h2 style="color: var(--primary-red); margin-top:0;">Send a Message</h2>
+                        <form action="/contact" method="POST">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" placeholder="Your Name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="Your Email" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="5" placeholder="How can we help you?"
+                                    required></textarea>
+                            </div>
+
+                            <button type="submit" class="submit-btn">Send Message</button>
+                        </form>
+                    </div>
+
+                </div>
+
+
+
+    </main>
+
+    <footer>
+        📚 The Book Store © 2026 | All Rights Reserved
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart</title>
+    <style>
+        body {
+            background-color: #ead6a3;
+            margin: 0;
+            padding: 20px;
+            font-family: Georgia, "Times New Roman", Times, serif;
+        }
+
+        .pageTitle {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: cornsilk;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            color: brown;
+            font-weight: bold;
+        }
+
+        .totalPrice {
+            text-align: center;
+            font-size: larger;
+            font-weight: bold;
+            color: brown;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: cornsilk;
+            border: 1px solid brown;
+            border-radius: 6px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #8b4513;
+            border: none;
+            background: none;
+            font-size: 18px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        button {
+            padding: 5px 10px;
+            background-color: brown;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="back-btn" onclick="window.location.href='/'">← Back</button>
+    <h1 class="pageTitle">My Cart</h1>
+
+
+    <table>
+        <thead>
+            <tr>
+                <th>Book Title</th>
+                <th>Author</th>
+                <th>Quantity</th>
+                <th>Price (LE)</th>
+                <th>Total (LE)</th>
+                <th>Remove</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (cart.length===0) { %>
+                <tr>
+                    <td colspan="6">Your cart is empty.</td>
+                </tr>
+                <% } else { %>
+                    <% cart.forEach((item)=> { %>
+                        <tr>
+                            <td>
+                                <%= item.title %>
+                            </td>
+                            <td>
+                                <%= item.author %>
+                            </td>
+                            <td>
+                                <%= item.quantity %>
+                            </td>
+                            <td>
+                                <%= parseFloat(item.price).toFixed(2) %>
+                            </td>
+                            <td>
+                                <%= (parseFloat(item.price) * item.quantity).toFixed(2) %>
+                            </td>
+                            <td>
+                                <form action="/cart/remove/<%= item.book_id %>" method="POST">
+                                    <button type="submit">Remove</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <% }) %>
+                            <% } %>
+        </tbody>
+    </table>
+
+    <div class="totalPrice">
+        <b>Total: <%= parseFloat(total_price).toFixed(2) %> LE</b>
+    </div>
+
+</body>
+
+</html>

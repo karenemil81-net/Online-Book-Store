@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/styles/bookCategories.css">
+  <title>My Wishlist</title>
+</head>
+<body>
+  <button class="back-btn" onclick="window.history.back()">← Back</button>
+  <h1>My Wishlist</h1>
+
+  <% if (books.length === 0) { %>
+    <p style="text-align:center; font-size:1.2rem; margin-top:30px;">Your wishlist is empty </p>
+  <% } %>
+
+
+  <!-- Books Grid -->
+  <br />
+  <div class="bookCard" id="booksContainer">
+    <% books.forEach(book => { %>
+      <div class="there">
+        <img src="<%= book.cover %>" alt="<%= book.title %>" />
+        <h4><%= book.title %></h4>
+        <h5><%= book.author %></h5>
+        <h6><%= book.price %></h6>
+        <div class="book-btn">
+          <a href="/book/<%= book.id %>" class="details-btn">Details</a>
+          <form action="/cart/<%= book.id %>" method="POST">
+            <button type="submit" class="addtocart">Add to Cart</button>
+          </form>
+        </div>
+        <form class="wishlist-form" data-book-id="<%= book.id %>">
+          <button type="button" class="wishlist-btn active" data-id="<%= book.id %>" title="Wishlist">
+            <svg viewBox="0 0 24 24" class="bookmark-icon">
+              <path d="M6 4c-1.1 0-2 .9-2 2v16l8-5.33L20 22V6c0-1.1-.9-2-2-2H6z"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    <% }) %>
+  </div>
+
+  <script>
+    async function toggleWishlist(btn) {
+      const bookId = btn.dataset.id;
+      const url = `/wishlist/remove/${bookId}`;
+
+      btn.classList.toggle('active');
+
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin'
+        });
+        const data = await res.json();
+
+        if (!data.success) {
+          btn.classList.toggle('active');
+          console.error('Failed to remove:', data.message);
+        } else {
+          const bookDiv = btn.closest('.there');
+          if (bookDiv) bookDiv.remove();
+        }
+      } catch (err) {
+        btn.classList.toggle('active');
+        console.error('Error:', err);
+      }
+    }
+
+    function attachWishlistListeners() {
+      document.querySelectorAll('.wishlist-btn').forEach(btn => {
+        const newBtn = btn.cloneNode(true);
+        btn.parentNode.replaceChild(newBtn, btn);
+
+        newBtn.addEventListener('click', e => {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleWishlist(newBtn);
+        });
+      });
+    }
+
+    attachWishlistListeners();
+  </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | The Book Store</title>
+    <style>
+        :root {
+            --primary-red: #880101;
+            --accent-gold: #b8860b;
+            --bg-warm: #ead6a3;
+            --text-dark: #2d2d2d;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.7;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-warm);
+            color: var(--text-dark);
+        }
+
+        header {
+            background-color: var(--primary-red);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 50px 25px;
+        }
+
+        .intro-text {
+            font-size: 22px;
+            text-align: center;
+            color: var(--primary-red);
+            font-weight: bold;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--accent-gold);
+            padding-bottom: 15px;
+        }
+
+        h3 {
+            color: var(--primary-red);
+            font-size: 26px;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--accent-gold);
+            padding-left: 12px;
+        }
+
+        p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .egypt-highlight {
+            color: var(--primary-red);
+            font-weight: bold;
+            text-decoration: underline var(--accent-gold);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            background-color: rgba(136, 1, 1, 0.1);
+            border-top: 1px solid rgba(136, 1, 1, 0.2);
+            font-size: 0.95rem;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+                padding: 60px 10px;
+            }
+
+            main {
+                padding: 30px 15px;
+            }
+
+            p,
+            .intro-text {
+                text-align: left;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>About Us</h1>
+    </header>
+
+    <main>
+        <section>
+            <p class="intro-text">
+                Welcome to our Book Store 📚 <br>
+                <em>"Your cozy corner for stories, knowledge, and inspiration."</em>
+            </p>
+        </section>
+
+        <section>
+            <h3>Our Mission</h3>
+            <p>
+                To build the people of <span class="egypt-highlight">Egypt</span> a local online store of a world-class
+                standard. A place where they are proud to shop online. Also, to promote
+                the culture of reading within different categories, especially young adults.
+            </p>
+            <p>
+                Egyptians have missed out on the selection and convenience of global shops for too long.
+                While major international players have ignored this market, we have taken up the challenge.
+                We work hard to bring the people of Egypt a high-quality, accessible, and convenient online shopping
+                experience.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        📚 Book Store © 2026 | All Rights Reserved
+    </footer>
+
+</body>
+
+</html>

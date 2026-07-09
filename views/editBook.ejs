@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Book - Admin Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #faf3e0 0%, #f7ebd2 100%);
+            min-height: 100vh;
+            padding: 40px 24px;
+            color: #2c3e2f;
+        }
+
+        .edit-container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .back-nav {
+            margin-bottom: 28px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #9b2e2e;
+            font-weight: 500;
+            background: #fff;
+            padding: 10px 20px;
+            border-radius: 40px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            background: #9b2e2e;
+            color: #fff;
+            transform: translateX(-4px);
+        }
+
+        .edit-card {
+            background: #ffffff;
+            border-radius: 36px;
+            overflow: hidden;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2);
+            border: 1px solid #e9dbc7;
+            animation: fadeSlideUp 0.4s ease-out;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .edit-header {
+            background: #9b2e2e;
+            padding: 28px 32px;
+            text-align: center;
+        }
+
+        .edit-header h1 {
+            color: #fff;
+            font-size: 1.9rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .edit-header p {
+            color: #ffdfbf;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .edit-form {
+            padding: 36px 40px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px 30px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-field.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-weight: 600;
+            color: #4a3727;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        input,
+        textarea,
+        select {
+            padding: 14px 18px;
+            border-radius: 20px;
+            border: 1.5px solid #e2d5c4;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background-color: #fffef9;
+            transition: all 0.2s ease;
+            color: #2c3e2f;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #9b2e2e;
+            box-shadow: 0 0 0 4px rgba(155, 46, 46, 0.12);
+            background-color: #ffffff;
+        }
+
+        input:hover,
+        textarea:hover,
+        select:hover {
+            border-color: #c07a5a;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 18px;
+            justify-content: flex-end;
+            margin-top: 40px;
+            border-top: 2px dashed #f0e5d8;
+            padding-top: 20px;
+        }
+
+        .btn-cancel,
+        .btn-update {
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-cancel {
+            background: #f1ede8;
+            color: #5e4b38;
+            border: 1px solid #ddd0c0;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-cancel:hover {
+            background: #e6dfd6;
+            transform: translateY(-1px);
+        }
+
+        .btn-update {
+            background: #9b2e2e;
+            color: white;
+            box-shadow: 0 4px 8px rgba(155, 46, 46, 0.2);
+        }
+
+        .btn-update:hover {
+            background: #7b2323;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(155, 46, 46, 0.25);
+        }
+
+        .info-note {
+            background: #fef5e8;
+            border-radius: 20px;
+            padding: 14px 20px;
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #7a5a44;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid #9b2e2e;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #cbbdab;
+            font-weight: 400;
+        }
+
+        .readonly-info {
+            background: #fcf9f4;
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            color: #8b694a;
+        }
+
+        @media (max-width:720px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .form-field.full-width {
+                grid-column: span 1;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .btn-cancel,
+            .btn-update {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="edit-container">
+        <div class="back-nav">
+            <a href="/admin-93jf82k-panel" class="back-link">← Back to Books Dashboard</a>
+        </div>
+
+        <div class="edit-card">
+            <div class="edit-header">
+                <h1>✏️ Edit Book</h1>
+                <p>Update details and keep your library fresh</p>
+            </div>
+
+            <div class="edit-form">
+                <form id="editBookForm" action="/edit/<%= book.id %>" method="POST">
+                    <input type="hidden" name="id" value="<%= book.id %>">
+
+                    <div class="form-grid">
+                        <div class="form-field full-width">
+                            <label>📖 Book Title</label>
+                            <input type="text" name="title" value="<%= book.title %>" placeholder="Enter book title"
+                                required>
+                        </div>
+
+                        <div class="form-field">
+                            <label>✍️ Author</label>
+                            <input type="text" name="author" value="<%= book.author %>" placeholder="Author" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label>💰 Price</label>
+                            <input type="text" name="price" value="<%= book.price %>" placeholder="e.g., 750LE"
+                                required>
+                        </div>
+
+                        <div class="form-field">
+                            <label>📚 Category</label>
+                            <input type="text" name="category" value="<%= book.category %>" placeholder="Category"
+                                required>
+                        </div>
+
+                        <div class="form-field">
+                            <label>📅 Year</label>
+                            <input type="number" name="year" value="<%= book.year %>" placeholder="Year" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label>🌐 Language</label>
+                            <input type="text" name="language" value="<%= book.language %>" placeholder="Language"
+                                required>
+                        </div>
+
+                        <div class="form-field full-width">
+                            <label>📝 Description</label>
+                            <textarea name="description" placeholder="Describe the book..."
+                                required><%= book.description %></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <a href="/admin-93jf82k-panel" class="btn-cancel">Cancel</a>
+                        <button type="submit" class="btn-update">✓ Update Book</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
